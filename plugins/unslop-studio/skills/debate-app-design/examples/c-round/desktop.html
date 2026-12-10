@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Round, verdict desktop</title>
+    <link rel="stylesheet" href="round.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href="#"
+        ><span class="voices"><i></i><i></i><i></i><i></i></span>Rebuttal</a
+      >
+      <nav class="links">
+        <a class="on" href="#">Today</a><a href="#">Watchlist</a
+        ><a href="#">Voices</a><a href="#">Archive</a>
+      </nav>
+      <div class="sp"></div>
+      <button class="btn sec">Read the transcript</button>
+      <button class="btn pri">Share verdict</button>
+    </header>
+
+    <main class="wrap">
+      <div class="kick">
+        <b>Kestrel Bank plc</b><span>Q3 2026 results</span
+        ><span>Released 07:00 GMT</span>
+      </div>
+      <div class="h1row">
+        <h1>
+          The room opened split and closed bearish on Kestrel’s buyback quarter
+        </h1>
+        <span class="closed"
+          >Closed at 12:00 after 3 rounds, 14 statements</span
+        >
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="panel room">
+            <div class="room-h">
+              <h2>How the room moved</h2>
+              <p>Stance from −2 (bearish) to +2 (bullish)</p>
+            </div>
+            <svg
+              id="slope"
+              role="img"
+              aria-label="Each voice's stance across the three rounds"
+            ></svg>
+          </div>
+
+          <div class="verdict">
+            <section>
+              <h3>Everyone accepts</h3>
+              <ul>
+                <li>
+                  Capital covers the buyback on paper, with CET1 at 18.4%, 220bp
+                  above the requirement<span class="src mono">¶3</span>
+                </li>
+                <li>
+                  Net interest income is falling, down 4.1% on a year ago<span
+                    class="src mono"
+                    >¶2</span
+                  >
+                </li>
+              </ul>
+            </section>
+            <section>
+              <h3>Still disputed</h3>
+              <ul>
+                <li>
+                  Whether the £380m office charge is a one-off<span
+                    class="src mono"
+                    >2 against 2 · ¶4</span
+                  >
+                </li>
+                <li>
+                  Whether the supervisor signs off the full £1.5bn<span
+                    class="src mono"
+                    >3 likely, 1 doubtful · ¶5</span
+                  >
+                </li>
+              </ul>
+            </section>
+            <section>
+              <h3>The release does not say</h3>
+              <ul>
+                <li>
+                  Which office exposures the charge covers, or how large the
+                  rest of that book is
+                </li>
+                <li>
+                  What cost of risk the bank expects in the fourth quarter
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <aside class="panel closing">
+          <h2>Closing statements</h2>
+          <p class="sub">One line each, in their own words</p>
+          <div class="say">
+            <div class="who">
+              <i style="background: var(--tom)"></i>Tom Adair<span
+                >Short seller</span
+              ><span class="mono">−2</span>
+            </div>
+            <p>
+              Until they name the exposures, “specific” is a hope, not a fact.
+            </p>
+          </div>
+          <div class="say">
+            <div class="who">
+              <i style="background: var(--ruth)"></i>Ruth Okafor<span
+                >Credit analyst</span
+              ><span class="mono">−1</span>
+            </div>
+            <p>
+              Bondholders should wait for the supervisor before pricing in the
+              buyback.
+            </p>
+          </div>
+          <div class="say">
+            <div class="who">
+              <i style="background: var(--leo)"></i>Leo Brandt<span
+                >Former supervisor</span
+              ><span class="mono">−0.5</span>
+            </div>
+            <p>
+              Approval is likely. The Q4 guidance is where this release gets
+              tested.
+            </p>
+          </div>
+          <div class="say">
+            <div class="who">
+              <i style="background: var(--ines)"></i>Ines Varga<span
+                >Long-only PM</span
+              ><span class="mono">+1</span>
+            </div>
+            <p>
+              Still a buy on capital. I concede the cost of risk number looks
+              tight.
+            </p>
+          </div>
+          <div class="conc">
+            <b>One concession.</b> Ines Varga moved from +2 to +1 after Leo
+            Brandt’s point on guidance.
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const svg = document.getElementById("slope");
+        const W = svg.getBoundingClientRect().width,
+          H = 300;
+        const L = 56,
+          R = 150,
+          T = 16,
+          B = 36;
+        const rounds = ["Opening", "Rebuttal", "Closing"];
+        const voices = [
+          ["Tom Adair", "var(--tom)", [-1, -2, -2]],
+          ["Ruth Okafor", "var(--ruth)", [0, -1, -1]],
+          ["Leo Brandt", "var(--leo)", [0.5, 0, -0.5]],
+          ["Ines Varga", "var(--ines)", [1, 2, 1]],
+        ];
+        const x = (i) => L + (i * (W - L - R)) / 2;
+        const y = (v) => T + ((2 - v) / 4) * (H - T - B);
+        let s = "";
+        [-2, -1, 0, 1, 2].forEach((v) => {
+          s += `<line x1="${L}" x2="${W - R + 16}" y1="${y(v)}" y2="${y(v)}" stroke="oklch(0.2 0.01 260 / ${v === 0 ? 0.18 : 0.07})"/>`;
+          s += `<text x="${L - 12}" y="${y(v) + 4}" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="oklch(0.55 0.01 260)">${v > 0 ? "+" + v : v === 0 ? "0" : "−" + Math.abs(v)}</text>`;
+        });
+        rounds.forEach((r, i) => {
+          s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-family="Schibsted Grotesk" font-size="13" fill="oklch(0.42 0.01 260)">${r}</text>`;
+        });
+        voices.forEach(([name, c, vs]) => {
+          s += `<polyline points="${vs.map((v, i) => x(i) + "," + y(v)).join(" ")}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"/>`;
+          vs.forEach((v, i) => {
+            s += `<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="${c}" stroke="white" stroke-width="2"/>`;
+          });
+          s += `<text x="${x(2) + 14}" y="${y(vs[2]) + 5}" font-family="Schibsted Grotesk" font-size="14" font-weight="500" fill="${c}">${name}</text>`;
+        });
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        svg.innerHTML = s;
+      })();
+    </script>
+  </body>
+</html>
