@@ -1,0 +1,309 @@
+/* Mobile screens for direction A. Loads after proof.css. */
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.status {
+  height: 48px;
+  padding: 0 24px 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 600 15px/1 var(--sans);
+  flex: none;
+}
+.status .r {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.status .batt {
+  width: 24px;
+  height: 12px;
+  border: 1px solid var(--ink-3);
+  border-radius: 3px;
+  position: relative;
+}
+.status .batt::after {
+  content: "";
+  position: absolute;
+  inset: 1.5px 5px 1.5px 1.5px;
+  background: var(--ink);
+  border-radius: 1px;
+}
+.status .sig {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 11px;
+}
+.status .sig i {
+  width: 3px;
+  background: var(--ink);
+  border-radius: 1px;
+}
+
+.m-top {
+  height: 48px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: none;
+}
+.m-top .acts {
+  display: flex;
+  gap: 4px;
+}
+.ibtn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--ink-2);
+}
+.ibtn svg.i {
+  width: 20px;
+  height: 20px;
+}
+.back {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink-2);
+  font-size: 15px;
+  height: 40px;
+}
+
+.m-body {
+  flex: 1;
+  overflow: hidden;
+  padding: 0 20px;
+}
+.m-title {
+  font: 400 32px/1.1 var(--serif);
+  letter-spacing: -0.015em;
+  margin-top: 8px;
+}
+.m-sub {
+  color: var(--ink-3);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.tabs {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  box-shadow: inset 0 -1px 0 var(--hair);
+  mask-image: linear-gradient(90deg, #000 82%, transparent);
+}
+.tabs a {
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--ink-3);
+  border-bottom: 1.5px solid transparent;
+  
+}
+.tabs a.on {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.item .k {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.item .k b {
+  font-weight: 500;
+  color: var(--ink);
+}
+.item h3 {
+  font: 400 20px/1.3 var(--serif);
+  margin-top: 6px;
+  letter-spacing: -0.005em;
+}
+.mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.mini .r {
+  position: relative;
+  width: 112px;
+  height: 12px;
+  flex: none;
+}
+.mini .r::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  height: 1px;
+  background: var(--hair-2);
+}
+.mini .r::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  width: 1px;
+  height: 9px;
+  background: var(--ink-3);
+}
+.mini .r i {
+  position: absolute;
+  top: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.mini .live {
+  color: var(--red);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mini .live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.item.wait h3 {
+  color: var(--ink-2);
+}
+
+.tabbar {
+  height: 84px;
+  flex: none;
+  border-top: 1px solid var(--hair);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 8px 28px;
+  background: var(--paper);
+}
+.tabbar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--ink-3);
+}
+.tabbar a.on {
+  color: var(--ink);
+}
+.tabbar svg.i {
+  width: 22px;
+  height: 22px;
+}
+
+/* debate screen */
+.m-q {
+  font: 400 28px/1.12 var(--serif);
+  letter-spacing: -0.015em;
+  margin-top: 10px;
+  text-wrap: balance;
+}
+.m-stance {
+  margin-top: 20px;
+}
+.m-stance .rule {
+  height: 44px;
+  margin-top: 4px;
+}
+.m-stance .rule .line {
+  top: 21px;
+}
+.m-stance .rule .tick {
+  top: 17px;
+}
+.m-stance .rule .mid {
+  top: 15px;
+}
+.m-stance .who {
+  top: 8px;
+  width: 26px;
+  height: 26px;
+  line-height: 24px;
+  font-size: 10px;
+}
+.m-stance .rule-ends {
+  font-size: 12px;
+}
+.seg.full {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  margin: 20px 0 4px;
+}
+.seg.full button {
+  height: 32px;
+}
+.card {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.card blockquote {
+  font: 400 15px/1.5 var(--serif);
+  color: var(--ink-2);
+  border-left: 1.5px solid var(--red);
+  padding-left: 12px;
+}
+.card blockquote span {
+  color: var(--red);
+  font: 400 12px/1 var(--sans);
+  margin-right: 6px;
+}
+.card .note-top {
+  margin-top: 12px;
+}
+.card p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 22px;
+}
+.m-compose {
+  flex: none;
+  padding: 12px 16px 32px;
+  border-top: 1px solid var(--hair);
+  display: flex;
+  gap: 8px;
+  background: var(--paper);
+}
+.m-compose input {
+  flex: 1;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--hair-2);
+  background: var(--sheet);
+  padding: 0 14px;
+  font: inherit;
+  color: var(--ink);
+}
+.m-compose input::placeholder {
+  color: var(--ink-3);
+}
+.m-compose .btn {
+  height: 44px;
+}

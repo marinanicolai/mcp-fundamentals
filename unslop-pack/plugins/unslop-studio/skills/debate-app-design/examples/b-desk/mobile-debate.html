@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Desk, debate mobile</title>
+    <link rel="stylesheet" href="desk.css" />
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        background: var(--bg0);
+      }
+      .status {
+        height: 48px;
+        padding: 0 24px 0 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font: 600 15px/1 var(--sans);
+        flex: none;
+      }
+      .status .r {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .status .batt {
+        width: 24px;
+        height: 12px;
+        border: 1px solid var(--t3);
+        border-radius: 3px;
+        position: relative;
+      }
+      .status .batt::after {
+        content: "";
+        position: absolute;
+        inset: 1.5px 5px 1.5px 1.5px;
+        background: var(--t1);
+        border-radius: 1px;
+      }
+      .status .sig {
+        display: flex;
+        gap: 2px;
+        align-items: flex-end;
+        height: 11px;
+      }
+      .status .sig i {
+        width: 3px;
+        background: var(--t1);
+        border-radius: 1px;
+      }
+      .nav {
+        height: 48px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 12px;
+        flex: none;
+      }
+      .nav .ib {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        color: var(--t2);
+        border-radius: 10px;
+      }
+      .nav .ib svg.i {
+        width: 20px;
+        height: 20px;
+      }
+      .nav .ttl {
+        flex: 1;
+        text-align: center;
+      }
+      .nav .ttl b {
+        display: block;
+        font-weight: 500;
+        font-size: 15px;
+      }
+      .nav .ttl span {
+        color: var(--t3);
+      }
+      .body {
+        flex: 1;
+        overflow: hidden;
+        padding: 4px 16px 0;
+      }
+      .px {
+        background: var(--card);
+        border: 1px solid var(--hair);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .px-h {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .px-h .v {
+        font: 500 24px/1 var(--mono);
+        color: var(--neg);
+        letter-spacing: -0.02em;
+      }
+      .px-h .s {
+        color: var(--t3);
+        margin-top: 6px;
+      }
+      .px-h .live-pill {
+        font-size: 12px;
+      }
+      #px {
+        display: block;
+        width: 100%;
+        height: 96px;
+        margin-top: 12px;
+      }
+      .score {
+        margin-top: 12px;
+      }
+      .score div {
+        padding: 10px;
+      }
+      .round {
+        margin: 20px 0 0;
+      }
+      .thread {
+        padding: 0;
+      }
+      .compose {
+        padding: 12px 16px 32px;
+        background: var(--bg0);
+      }
+      .compose .box {
+        height: 48px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="status">
+      <span>9:41</span
+      ><span class="r"
+        ><span class="sig"
+          ><i style="height: 4px"></i><i style="height: 6px"></i
+          ><i style="height: 8px"></i><i style="height: 11px"></i></span
+        ><span class="batt"></span
+      ></span>
+    </div>
+    <div class="nav">
+      <a class="ib" href="#" aria-label="Back"
+        ><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg
+      ></a>
+      <div class="ttl">
+        <b>Kestrel Bank plc</b><span class="mono">KSTL · Q3 results</span>
+      </div>
+      <a class="ib" href="#" aria-label="Release"
+        ><svg class="i" viewBox="0 0 24 24">
+          <path
+            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+          />
+          <path d="M14 2v6h6" /></svg
+      ></a>
+    </div>
+    <main class="body">
+      <div class="px">
+        <div class="px-h">
+          <div>
+            <div class="v">−2.9%</div>
+            <div class="s mono">since 07:00 release</div>
+          </div>
+          <span class="live-pill">Round 2 of 3</span>
+        </div>
+        <svg
+          id="px"
+          role="img"
+          aria-label="Share price since the release"
+        ></svg>
+      </div>
+      <div class="score">
+        <div class="sel">
+          <div class="n">Tom</div>
+          <div class="v">−2<small>held</small></div>
+        </div>
+        <div>
+          <div class="n">Ruth</div>
+          <div class="v">−1<small>from 0</small></div>
+        </div>
+        <div>
+          <div class="n">Leo</div>
+          <div class="v">0<small>held</small></div>
+        </div>
+        <div>
+          <div class="n">Ines</div>
+          <div class="v">+2<small>from +1</small></div>
+        </div>
+      </div>
+      <div class="round">Round 2, rebuttals</div>
+      <div class="thread">
+        <div class="msg">
+          <span class="av sel">TA</span>
+          <div>
+            <div class="hd">
+              <b>Tom Adair</b><span class="r">Short seller</span
+              ><span class="mono">07:14</span>
+            </div>
+            <p>
+              <q>Specific in nature</q> is doing a lot of work. The charge
+              tripled in a quarter and the release names no exposure.
+            </p>
+            <div class="cite"><span>¶4</span></div>
+          </div>
+        </div>
+        <div class="msg">
+          <span class="av">IV</span>
+          <div>
+            <div class="hd">
+              <b>Ines Varga</b><span class="r">Long-only PM</span
+              ><span class="mono">07:15</span>
+            </div>
+            <p>
+              If the wider book performs as stated, this is one quarter. 18.4%
+              CET1 leaves room for the buyback.
+            </p>
+            <div class="cite"><span>¶3</span><span>¶4</span></div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div class="compose">
+      <div class="box">Ask the panel<button class="btn1">Ask</button></div>
+    </div>
+    <script>
+      (function () {
+        const svg = document.getElementById("px");
+        const W = svg.getBoundingClientRect().width,
+          H = 96;
+        const keys = [
+          [0, 397.0],
+          [40, 392.4],
+          [70, 389.4],
+          [120, 393.8],
+          [130, 396.9],
+          [160, 395.2],
+          [200, 398.7],
+          [222, 400.6],
+        ];
+        let seed = 7;
+        const rnd = () =>
+          (seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5;
+        const pts = [];
+        for (let t = 0; t <= 222; t += 3) {
+          let k = 0;
+          while (k < keys.length - 2 && keys[k + 1][0] < t) k++;
+          const [ta, va] = keys[k],
+            [tb, vb] = keys[k + 1];
+          const f = Math.min(1, Math.max(0, (t - ta) / (tb - ta))),
+            e = f * f * (3 - 2 * f);
+          pts.push([t, va + (vb - va) * e + rnd() * 1.1]);
+        }
+        pts[pts.length - 1][1] = 400.6;
+        const x = (t) => (t / 222) * (W - 8),
+          y = (v) => ((414 - v) / (414 - 386)) * H;
+        svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+        svg.innerHTML =
+          `<line x1="0" x2="${W}" y1="${y(412.6)}" y2="${y(412.6)}" stroke="oklch(0.6 0.008 270)" stroke-dasharray="2 4"/>` +
+          `<path d="${pts.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="oklch(0.8 0.13 75)" stroke-width="1.75" stroke-linejoin="round"/>` +
+          `<circle cx="${x(222)}" cy="${y(400.6)}" r="3.5" fill="oklch(0.8 0.13 75)"/>`;
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "design-pack",
+  "owner": { "name": "Marina" },
+  "metadata": { "description": "Design kit for the app, built in Figma and in code." },
+  "plugins": [
+    {
+      "name": "design-studio",
+      "source": "./plugins/design-studio",
+      "description": "Design kit: app-design, app-figma, unslop and apple-design skills."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "unslop-pack",
+  "owner": {
+    "name": "Eigenflow"
+  },
+  "metadata": {
+    "description": "Design kit to unslop a finance debate app built in Figma."
+  },
+  "plugins": [
+    {
+      "name": "unslop-studio",
+      "source": "./plugins/unslop-studio",
+      "description": "Unslop kit for a finance debate app: unslop, apple-design, debate-app-design and figma-unslop skills."
+    }
+  ]
+}

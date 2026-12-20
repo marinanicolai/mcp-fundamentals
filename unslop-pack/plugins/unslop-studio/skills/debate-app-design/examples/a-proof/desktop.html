@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Proof, debate desktop</title>
+    <link rel="stylesheet" href="proof.css" />
+    <style>
+      .move {
+        position: absolute;
+        top: 27px;
+        height: 1px;
+        background: var(--red);
+        opacity: 0.45;
+      }
+      .ghost {
+        position: absolute;
+        top: 24px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        border: 1px solid var(--ink-3);
+        background: var(--paper);
+        transform: translateX(-50%);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="wordmark" href="#"><svg class="mark" viewBox="0 0 20 20"><path d="M4 15 10 5l6 10"/></svg>Rebuttal</a>
+      <nav class="nav">
+        <a class="on" href="#">Today</a><a href="#">Watchlist</a
+        ><a href="#">Voices</a><a href="#">Archive</a>
+      </nav>
+      <div class="spacer"></div>
+      <label class="search"
+        ><svg class="i" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" /></svg
+        >Search<kbd>/</kbd></label
+      >
+      <span class="date">Wed 28 Oct</span>
+    </header>
+
+    <main class="page">
+      <section>
+        <div class="kicker">
+          <span class="co">Kestrel Bank plc</span><span class="dot"></span>Q3
+          2026 results<span class="dot"></span>07:00 GMT
+        </div>
+        <h1 class="q">
+          A £1.5bn buyback, announced the quarter office losses tripled
+        </h1>
+        <p class="lede">
+          Four voices read the release. They agree the capital is there. They
+          split on whether the property charge is the end of it.
+        </p>
+
+        <div class="stance">
+          <div class="stance-head">
+            <span>Where each voice stands</span><span>After round 2 of 3</span>
+          </div>
+          <div class="rule">
+            <div class="line"></div>
+            <div class="tick" style="left: 0"></div>
+            <div class="tick mid"></div>
+            <div class="tick" style="left: 100%"></div>
+            <span class="ghost" style="left: 48%"></span
+            ><span class="move" style="left: 36%; width: 12%"></span>
+            <span class="who sel" style="left: 12%">TA</span>
+            <span class="who" style="left: 36%">RO</span>
+            <span class="who" style="left: 58%">LB</span>
+            <span class="who" style="left: 81%">IV</span>
+          </div>
+          <div class="rule-ends">
+            <span>Bearish</span><span>Neutral</span><span>Bullish</span>
+          </div>
+        </div>
+
+        <article class="release">
+          <div class="release-head">
+            <span>Regulatory announcement · 28 October 2026, 07:00 GMT</span
+            ><span>KSTL · LSE</span>
+          </div>
+          <h2>Kestrel Bank plc, third quarter 2026 results</h2>
+          <p class="sub">
+            Strong capital position supports £1.5bn buyback; prudent
+            provisioning on commercial real estate
+          </p>
+
+          <p class="para">
+            <span class="n">1</span>Kestrel Bank today reports a statutory
+            profit before tax of £1.21bn for the third quarter of 2026, down 9%
+            on the same period last year, as lower deposit margins weighed on
+            net interest income.
+          </p>
+          <div class="para figs-wrap"><span class="n">2</span><ul class="figs">
+            <li>
+              <span>Net interest income</span
+              ><span
+                ><b>£2.46bn</b><span class="chg">−4.1% vs Q3 2025</span></span
+              >
+            </li>
+            <li>
+              <span>Return on tangible equity</span
+              ><span
+                ><b>13.6%</b><span class="chg">15.2% in Q3 2025</span></span
+              >
+            </li>
+            <li>
+              <span>CET1 ratio</span
+              ><span
+                ><b>18.4%</b><span class="chg">+20bp vs Q2 2026</span></span
+              >
+            </li>
+            <li>
+              <span>Impairment charge</span
+              ><span
+                ><b>£612m</b><span class="chg">£204m in Q2 2026</span></span
+              >
+            </li>
+          </ul></div>
+          <p class="para marked">
+            <span class="n">3</span>Our capital position remains among the
+            strongest in the sector.
+            <mark
+              >The CET1 ratio of 18.4% is 220 basis points above our regulatory
+              requirement</mark><sup class="cnt">2</sup>, giving us the flexibility to return surplus capital to
+            shareholders.
+          </p>
+          <p class="para marked">
+            <span class="n">4</span>The impairment charge includes
+            <mark
+              >£380m relating to a small number of commercial real estate
+              exposures in the office segment, which we consider specific in
+              nature</mark><sup class="cnt">3</sup>. The wider portfolio continues to perform in line with
+            expectations.
+          </p>
+          <p class="para marked">
+            <span class="n">5</span>The Board has approved a share buyback of up
+            to £1.5bn, <mark>subject to regulatory approval</mark><sup class="cnt">2</sup>, to be completed by the end of the second quarter of 2027.
+          </p>
+          <p class="para marked">
+            <span class="n">6</span>Full-year guidance is unchanged:
+            <mark
+              >operating costs of around £7.9bn and a cost of risk below 35
+              basis points</mark><sup class="cnt">1</sup>.
+          </p>
+        </article>
+      </section>
+
+      <aside class="margin">
+        <div class="margin-head">
+          <h3>Margin notes</h3>
+          <span>7 notes on 4 lines</span>
+        </div>
+        <div class="seg">
+          <button>Openings</button><button class="on">Round 2</button
+          ><button>Closing</button>
+        </div>
+
+        <div class="note sel">
+          <div class="note-top">
+            <span class="av">TA</span>
+            <div>
+              <div class="name">Tom Adair</div>
+              <div class="role">Short seller</div>
+            </div>
+            <span class="ref">¶4</span>
+          </div>
+          <p>
+            “Specific in nature” is doing a lot of work. In July the office book
+            was “well collateralised”. The charge tripled in a quarter and the
+            release names no exposure.
+          </p>
+          <div class="meta"><span>Bearish</span><span>07:14</span></div>
+        </div>
+        <div class="note reply">
+          <div class="note-top">
+            <span class="av">IV</span>
+            <div>
+              <div class="name">Ines Varga</div>
+              <div class="role">Long-only fund manager</div>
+            </div>
+          </div>
+          <p>
+            The release says the wider book performs in line. If the Q4 update
+            confirms it, this is a one-quarter story and the buyback is the
+            right call.
+          </p>
+        </div>
+        <div class="note">
+          <div class="note-top">
+            <span class="av">RO</span>
+            <div>
+              <div class="name">Ruth Okafor</div>
+              <div class="role">Credit analyst</div>
+            </div>
+            <span class="ref">¶5</span>
+          </div>
+          <p>
+            “Subject to regulatory approval” is the line I would underline
+            twice. A supervisor rarely signs off £1.5bn in the quarter a
+            property book reprices.
+          </p>
+          <div class="meta">
+            <span>Moved toward bearish</span><span>07:16</span>
+          </div>
+        </div>
+        <div class="note">
+          <div class="note-top">
+            <span class="av">LB</span>
+            <div>
+              <div class="name">Leo Brandt</div>
+              <div class="role">Former bank supervisor</div>
+            </div>
+            <span class="ref">¶6</span>
+          </div>
+          <p>
+            At 220bp of headroom, approval is likely. The guidance is the odd
+            part. Holding cost of risk under 35bp after a £612m quarter leaves
+            almost nothing for Q4.
+          </p>
+          <div class="meta"><span>Neutral</span><span>07:19</span></div>
+        </div>
+
+        <div class="composer">
+          <input placeholder="Ask the panel" /><button class="btn">Ask</button>
+        </div>
+      </aside>
+
+      <section class="split">
+        <div>
+          <h3>Where they disagree</h3>
+          <p class="lead">
+            Three questions the release leaves open, with positions after round
+            2.
+          </p>
+        </div>
+        <ul class="issues">
+          <li>
+            <span class="t">Is the £380m office charge a one-off?</span
+            ><span class="side"><b>Yes</b>Ines Varga, Leo Brandt</span
+            ><span class="side"><b>No</b>Tom Adair, Ruth Okafor</span>
+          </li>
+          <li>
+            <span class="t">Will the supervisor approve the full £1.5bn?</span
+            ><span class="side"
+              ><b>Likely</b>Ines Varga, Leo Brandt, Tom Adair</span
+            ><span class="side"><b>Doubtful</b>Ruth Okafor</span>
+          </li>
+          <li>
+            <span class="t">Does the cost of risk guidance survive Q4?</span
+            ><span class="side"><b>Yes</b>Ines Varga</span
+            ><span class="side"
+              ><b>No</b>Tom Adair, Ruth Okafor, Leo Brandt</span
+            >
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
