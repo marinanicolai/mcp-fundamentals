@@ -1,0 +1,12 @@
+{
+  "name": "skillhub-design-pack",
+  "owner": { "name": "Marina" },
+  "metadata": { "description": "Design kit for Skillhub, built in Figma and in code." },
+  "plugins": [
+    {
+      "name": "skillhub-studio",
+      "source": "./plugins/skillhub-studio",
+      "description": "Skillhub design kit: skillhub-app-design, skillhub-figma, unslop and apple-design skills."
+    }
+  ]
+}

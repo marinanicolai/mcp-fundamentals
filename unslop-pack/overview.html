@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Unslop pack overview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: oklch(0.975 0.006 85);
+        --card: oklch(0.995 0.003 85);
+        --raised: oklch(0.95 0.008 85);
+        --t1: oklch(0.22 0.012 60);
+        --t2: oklch(0.43 0.012 60);
+        --t3: oklch(0.55 0.01 60);
+        --hair: oklch(0.22 0.012 60 / 0.1);
+        --accent: oklch(0.52 0.16 28);
+        --serif: "Newsreader", Georgia, serif;
+        --sans: "Instrument Sans", system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: oklch(0.18 0.004 60);
+          --card: oklch(0.21 0.004 60);
+          --raised: oklch(0.25 0.005 60);
+          --t1: oklch(0.94 0.004 85);
+          --t2: oklch(0.76 0.008 85);
+          --t3: oklch(0.63 0.008 85);
+          --hair: oklch(1 0 0 / 0.09);
+          --accent: oklch(0.7 0.14 30);
+        }
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--t1);
+        font: 400 16px/1.55 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration-color: var(--hair);
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        text-decoration-color: var(--accent);
+      }
+      .wrap {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      header.top {
+        padding: 72px 0 48px;
+        border-bottom: 1px solid var(--hair);
+      }
+      .k {
+        color: var(--t3);
+        font-size: 14px;
+      }
+      h1 {
+        font: 400 56px/1.04 var(--serif);
+        letter-spacing: -0.025em;
+        margin-top: 16px;
+        max-width: 14em;
+        text-wrap: balance;
+      }
+      .lede {
+        font-size: 19px;
+        line-height: 1.55;
+        color: var(--t2);
+        max-width: 36em;
+        margin-top: 20px;
+      }
+      nav.toc {
+        display: flex;
+        gap: 24px;
+        margin-top: 32px;
+        font-size: 15px;
+        flex-wrap: wrap;
+      }
+      section.part {
+        padding: 64px 0;
+        border-bottom: 1px solid var(--hair);
+      }
+      h2 {
+        font: 400 36px/1.1 var(--serif);
+        letter-spacing: -0.015em;
+      }
+      .sub {
+        color: var(--t2);
+        margin-top: 12px;
+        max-width: 40em;
+      }
+      .dir {
+        margin-top: 56px;
+      }
+      .dir-h {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 48px;
+        align-items: start;
+      }
+      .dir-h h3 {
+        font: 500 22px/1.25 var(--sans);
+      }
+      .dir-h .who {
+        color: var(--t3);
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .five {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 32px;
+      }
+      .five li {
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--t2);
+      }
+      .five b {
+        color: var(--t1);
+        font-weight: 500;
+        display: block;
+        font-size: 13px;
+      }
+      .sw {
+        display: flex;
+        gap: 6px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+      .sw span {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        border: 1px solid var(--hair);
+      }
+      .shots {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 20px;
+        margin-top: 28px;
+        align-items: start;
+      }
+      .shots .mob {
+        display: flex;
+        gap: 20px;
+      }
+      .shots img {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--hair);
+        background: var(--card);
+      }
+      .shots .mob img {
+        width: 220px;
+        border-radius: 20px;
+      }
+      .desk-frame {
+        max-height: 640px;
+        overflow: hidden;
+        border-radius: 12px;
+      }
+      code {
+        font-size: 0.88em;
+        background: var(--raised);
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      .refs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px 24px;
+        margin-top: 40px;
+      }
+      .ref img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: top;
+        border-radius: 10px;
+        border: 1px solid var(--hair);
+      }
+      .ref h4 {
+        font-size: 16px;
+        font-weight: 500;
+        margin-top: 12px;
+      }
+      .ref h4 small {
+        color: var(--t3);
+        font-weight: 400;
+        font-size: 13px;
+        margin-left: 6px;
+      }
+      .ref p {
+        font-size: 15px;
+        color: var(--t2);
+        margin-top: 4px;
+        line-height: 1.5;
+      }
+      .more {
+        columns: 2;
+        column-gap: 48px;
+        margin-top: 32px;
+        font-size: 15px;
+        color: var(--t2);
+      }
+      .more li {
+        margin-bottom: 8px;
+        break-inside: avoid;
+        list-style: none;
+      }
+      .more b {
+        color: var(--t1);
+        font-weight: 500;
+      }
+      footer {
+        padding: 48px 0 80px;
+        color: var(--t3);
+        font-size: 14px;
+      }
+      @media (max-width: 900px) {
+        h1 {
+          font-size: 40px;
+        }
+        .dir-h,
+        .shots {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .five {
+          grid-template-columns: 1fr;
+        }
+        .refs {
+          grid-template-columns: 1fr 1fr;
+        }
+        .more {
+          columns: 1;
+        }
+        .shots .mob img {
+          width: calc(50% - 10px);
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          padding: 0 16px;
+        }
+        .refs {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <div class="k">Unslop pack · December 2026</div>
+        <h1>Three ways to make experts argue about a press release</h1>
+        <p class="lede">
+          Coded mockups for the app, each with its own logic, then the sites and
+          apps worth a look. Everything here, your Claude also knows through the
+          <code>debate-app-design</code> skill.
+        </p>
+        <nav class="toc">
+          <a href="#directions">The three directions</a
+          ><a href="#references">References</a
+          ><a href="#galleries">Where to look next</a
+          ><a href="START-HERE.md">Start here</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="part" id="directions">
+        <h2>The three directions</h2>
+        <p class="sub">
+          Same product, same made-up release (Kestrel Bank, third-quarter
+          results), three points of view. They are starting points: pick one,
+          borrow ideas from several on different screens, or ask Claude to
+          derive a fourth. The HTML files are in
+          <code>plugins/unslop-studio/skills/debate-app-design/examples/</code>.
+        </p>
+        <div id="dirs"></div>
+      </section>
+
+      <section class="part" id="references">
+        <h2>References</h2>
+        <p class="sub">
+          Every link was opened on 11 December 2026. Take one thing from each
+          site, never the whole layout. Worth noting: six of the seven finance
+          and AI sites that won Awwwards Site of the Day use Neue Montreal or
+          Geist Mono. That pairing is becoming the new default look of award
+          sites, so borrow their structure, not their fonts.
+        </p>
+        <div class="refs" id="refs"></div>
+      </section>
+
+      <section class="part" id="galleries">
+        <h2>Where to look next</h2>
+        <ul class="more">
+          <li>
+            <b><a href="https://mobbin.com/explore/web">Mobbin</a></b> · real
+            app screens, searchable by flow.
+            <code>guides/03-mobbin.md</code> explains how to connect it to
+            Claude.
+          </li>
+          <li>
+            <b><a href="https://refero.design/">Refero</a></b> · search by UI
+            pattern across real products
+          </li>
+          <li>
+            <b><a href="https://recent.design/">Recent</a></b> · formerly Godly,
+            a daily selection
+          </li>
+          <li>
+            <b><a href="https://www.siteinspire.com/">Siteinspire</a></b> · the
+            most restrained and typographic selection
+          </li>
+          <li>
+            <b
+              ><a href="https://www.awwwards.com/websites/finance/"
+                >Awwwards, finance</a
+              ></b
+            >
+            · filter on Site of the Day
+          </li>
+          <li>
+            <b
+              ><a
+                href="https://fontsinuse.com/in/1/topics/53/business-and-finance"
+                >Fonts In Use, finance</a
+              ></b
+            >
+            · the fonts banks and annual reports actually use
+          </li>
+          <li>
+            <b
+              ><a href="https://fonts.google.com/specimen/Newsreader"
+                >Newsreader</a
+              >,
+              <a href="https://fonts.google.com/specimen/Source+Serif+4"
+                >Source Serif 4</a
+              >,
+              <a href="https://fonts.google.com/specimen/IBM+Plex+Mono"
+                >IBM Plex Mono</a
+              ></b
+            >
+            · free and available in Figma
+          </li>
+          <li>
+            <b
+              ><a href="https://klim.co.nz/fonts/tiempos-text/">Klim</a>,
+              <a href="https://commercialtype.com/catalog/publico"
+                >Commercial Type</a
+              >,
+              <a href="https://www.grillitype.com/font/gt-sectra"
+                >Grilli Type</a
+              ></b
+            >
+            · paid newspaper faces, credible without looking like a startup
+          </li>
+          <li>
+            <b
+              ><a href="https://oklch.com/">oklch.com</a> and
+              <a href="https://harmonizer.evilmartians.com/">Harmonizer</a></b
+            >
+            · one hue per voice, at equal lightness
+          </li>
+          <li>
+            <b>Avoid</b> · artifact.news, omnivore.app and read.cv have closed,
+            arc.net is now a farewell page
+          </li>
+        </ul>
+      </section>
+    </main>
+    <footer class="wrap">
+      Companies and figures in the mockups are made up. Screenshots of
+      third-party sites are for internal reference only. unslop by Damir
+      Sokolovsky (@heydamir), CC BY 4.0.
+    </footer>
+
+    <script>
+      const EX =
+        "plugins/unslop-studio/skills/debate-app-design/examples/screens/";
+      const IN =
+        "plugins/unslop-studio/skills/debate-app-design/references/inspiration/";
+      const dirs = [
+        {
+          n: "A, Proof",
+          who: "Curious readers, retail investors. Light and warm.",
+          d: "a-proof-desktop.jpg",
+          m: ["a-proof-mobile-feed.jpg", "a-proof-mobile-debate.jpg"],
+          five: [
+            [
+              "Product",
+              "Experts read a financial press release and mark it up, line by line",
+            ],
+            ["Character", "exact, literate, a little severe"],
+            [
+              "World",
+              "a printer’s proof on the editor’s desk, red pencil in the margin",
+            ],
+            [
+              "Moments",
+              "the release set as a document, numbered paragraphs and red underlines; the stance rule",
+            ],
+            [
+              "Signature",
+              "margin notes keyed to paragraphs (¶4), in editor’s red",
+            ],
+            ["Fonts", "Newsreader and Instrument Sans"],
+          ],
+          sw: [
+            "#f8f5f1",
+            "#fefcf9",
+            "#211c17",
+            "#554e49",
+            "#76706c",
+            "#b33830",
+          ],
+        },
+        {
+          n: "B, Desk",
+          who: "Analysts, fund managers, IR teams. Dark and dense.",
+          d: "b-desk-desktop.jpg",
+          m: ["b-desk-mobile-debate.jpg"],
+          five: [
+            [
+              "Product",
+              "A workstation for people who read releases all day and want the argument next to the price",
+            ],
+            ["Character", "fast, precise, calm under load"],
+            ["World", "a trading desk at 7 am, screens on, amber ticker light"],
+            [
+              "Moments",
+              "the share price since the release, one amber line against the previous close; the claims ledger",
+            ],
+            [
+              "Signature",
+              "signed stance scores in mono, −2 to +2, with their movement",
+            ],
+            ["Fonts", "Geist and Geist Mono"],
+          ],
+          sw: [
+            "#0c0c0d",
+            "#171719",
+            "#202022",
+            "#eaebec",
+            "#7e8085",
+            "#eeb154",
+          ],
+        },
+        {
+          n: "C, Round",
+          who: "General public, mobile first. Light and conversational.",
+          d: "c-round-desktop.jpg",
+          m: ["c-round-mobile-debate.jpg"],
+          five: [
+            [
+              "Product",
+              "Four voices debate a release over three rounds, and the app shows how the room moved",
+            ],
+            ["Character", "open, spoken, even-handed"],
+            [
+              "World",
+              "a TV studio roundtable, four chairs, the moderator’s card",
+            ],
+            [
+              "Moments",
+              "the chart of stances across the three rounds; the verdict in three columns",
+            ],
+            [
+              "Signature",
+              "each voice owns one muted color, and only that voice",
+            ],
+            ["Fonts", "Schibsted Grotesk and IBM Plex Mono"],
+          ],
+          sw: [
+            "#f8f9fa",
+            "#ffffff",
+            "#13161b",
+            "#ab413e",
+            "#b47825",
+            "#386695",
+            "#3a8357",
+          ],
+        },
+      ];
+      document.getElementById("dirs").innerHTML = dirs
+        .map(
+          (x) => `
+  <article class="dir">
+    <div class="dir-h"><div><h3>${x.n}</h3><div class="who">${x.who}</div><div class="sw">${x.sw.map((c) => `<span style="background:${c}" title="${c}"></span>`).join("")}</div></div>
+      <ul class="five">${x.five.map(([k, v]) => `<li><b>${k}</b>${v}</li>`).join("")}</ul></div>
+    <div class="shots"><a class="desk-frame" href="${EX + x.d}"><img src="${EX + x.d}" alt="${x.n}, desktop screen"></a>
+      <div class="mob">${x.m.map((f) => `<a href="${EX + f}"><img src="${EX + f}" alt="${x.n}, mobile screen"></a>`).join("")}</div></div>
+  </article>`,
+        )
+        .join("");
+
+      const refs = [
+        [
+          "Semafor",
+          "semafor-room-for-disagreement",
+          "https://www.semafor.com/about",
+          "News",
+          "Each article separates the facts, the reporter’s view, “Room for Disagreement” and other readings. That’s the skeleton of the app: the release, then one voice per block.",
+        ],
+        [
+          "Ground News",
+          "ground-news",
+          "https://ground.news/",
+          "Multi-view",
+          "A bar shows how left, center and right cover a story. Transposed, it becomes the stance rule on each release.",
+        ],
+        [
+          "Hebbia",
+          "hebbia",
+          "https://www.hebbia.com/",
+          "AI for finance",
+          "AI for finance sold on rigor: answers in grids, citations everywhere. Every claim points to its source.",
+        ],
+        [
+          "Granola",
+          "granola",
+          "https://www.granola.ai/",
+          "AI",
+          "Human text in black, the AI’s additions in grey. Same idea to separate the release’s words from the voices’ interpretation.",
+        ],
+        [
+          "Tangle",
+          "tangle",
+          "https://www.readtangle.com/about/",
+          "Multi-view",
+          "Left, right and “My take” are clearly labeled. Every statement says whose view it is.",
+        ],
+        [
+          "Kialo",
+          "kialo",
+          "https://www.kialo.com/",
+          "Debate",
+          "Claims with nested pros and cons. A model for a debate map when the voices answer each other.",
+        ],
+        [
+          "Financial Times",
+          "financial-times",
+          "https://www.ft.com/",
+          "News",
+          "A background color that alone identifies the paper. An owned surface tone beats any gradient.",
+        ],
+        [
+          "Works in Progress",
+          "works-in-progress",
+          "https://worksinprogress.co/",
+          "News",
+          "A printed magazine feel online. A long-form serif for the final verdict.",
+        ],
+        [
+          "The Pudding",
+          "the-pudding",
+          "https://pudding.cool/",
+          "Data",
+          "Scrollytelling to unfold an argument step by step, instead of a wall of bubbles.",
+        ],
+        [
+          "Mercury",
+          "mercury",
+          "https://mercury.com/",
+          "Fintech",
+          "The real product shown calmly, no illustrations of robots or coins.",
+        ],
+        [
+          "Linear",
+          "linear",
+          "https://linear.app/",
+          "Product",
+          "Monochrome, dense, keyboard first. The benchmark for restraint in the list of releases.",
+        ],
+        [
+          "Koyfin",
+          "koyfin",
+          "https://www.koyfin.com/",
+          "Fintech",
+          "Tight, readable financial tables, for the release’s figures table.",
+        ],
+        [
+          "Ramp Economics Lab",
+          "ramp-data",
+          "https://ramp.com/data",
+          "Fintech",
+          "A fintech publishing indicators like a newsroom, with small sourced charts.",
+        ],
+        [
+          "Stripe Press",
+          "stripe-press",
+          "https://stripe.press/",
+          "Publishing",
+          "Each book has its own cover inside one system. Each voice can have its own accent inside one system.",
+        ],
+        [
+          "Cleo",
+          "cleo",
+          "https://web.meetcleo.com/",
+          "Awwwards, May 2026",
+          "A finance AI with a real voice. Give each persona a recognizable way of writing rather than an avatar.",
+        ],
+        [
+          "Moto Finance",
+          "moto-finance",
+          "https://www.moto-card.com/",
+          "Awwwards, Sept 2026",
+          "Clocks for financial centers in the header. Date each debate against its market.",
+        ],
+        [
+          "BlueYard Capital",
+          "blueyard",
+          "https://blueyard.com/",
+          "Awwwards, May 2025",
+          "A cream background with Instrument Sans and Geist Mono. Cream beats pure white and “AI black”.",
+        ],
+        [
+          "AI in Design Report 2026",
+          "ai-in-design-report",
+          "https://stateofaidesign.com/",
+          "Awwwards, Aug 2026",
+          "A report in numbered chapters, a good structure for a debate summary.",
+        ],
+      ];
+      document.getElementById("refs").innerHTML = refs
+        .map(
+          ([n, f, u, c, t]) => `
+  <article class="ref"><a href="${u}"><img src="${IN + f}.jpg" alt="${n}"></a>
+    <h4><a href="${u}">${n}</a><small>${c}</small></h4><p>${t}</p></article>`,
+        )
+        .join("");
+    </script>
+  </body>
+</html>

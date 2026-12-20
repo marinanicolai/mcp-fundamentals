@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Round, debate mobile</title>
+    <link rel="stylesheet" href="round.css" />
+    <style>
+      body {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .status {
+        height: 48px;
+        padding: 0 24px 0 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font: 600 15px/1 var(--sans);
+        flex: none;
+      }
+      .status .r {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .status .batt {
+        width: 24px;
+        height: 12px;
+        border: 1px solid var(--t3);
+        border-radius: 3px;
+        position: relative;
+      }
+      .status .batt::after {
+        content: "";
+        position: absolute;
+        inset: 1.5px 5px 1.5px 1.5px;
+        background: var(--t1);
+        border-radius: 1px;
+      }
+      .status .sig {
+        display: flex;
+        gap: 2px;
+        align-items: flex-end;
+        height: 11px;
+      }
+      .status .sig i {
+        width: 3px;
+        background: var(--t1);
+        border-radius: 1px;
+      }
+      .bar {
+        flex: none;
+        padding: 0 16px 12px;
+        border-bottom: 1px solid var(--hair);
+      }
+      .bar-top {
+        height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .bar-top .ib {
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        color: var(--t2);
+        margin-left: -8px;
+      }
+      .bar-top b {
+        font-weight: 500;
+      }
+      .bar-top span {
+        color: var(--t3);
+      }
+      .bar-top .voices {
+        margin-left: auto;
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-top: 4px;
+      }
+      .steps div {
+        font-size: 12px;
+        color: var(--t3);
+      }
+      .steps div::before {
+        content: "";
+        display: block;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--raised);
+        margin-bottom: 6px;
+      }
+      .steps .done::before {
+        background: var(--t1);
+      }
+      .steps .now {
+        color: var(--t1);
+      }
+      .steps .now::before {
+        background: linear-gradient(90deg, var(--t1) 60%, var(--raised) 60%);
+      }
+      .feed {
+        flex: 1;
+        overflow: hidden;
+        padding: 8px 16px 0;
+      }
+      .turn {
+        display: grid;
+        grid-template-columns: 3px 1fr;
+        gap: 12px;
+        padding: 14px 0;
+      }
+      .turn .rail {
+        border-radius: 2px;
+      }
+      .turn .who {
+        font-weight: 500;
+        font-size: 14px;
+        display: flex;
+        gap: 8px;
+        align-items: baseline;
+      }
+      .turn .who span {
+        color: var(--t3);
+        font-weight: 400;
+      }
+      .turn .who .mono {
+        margin-left: auto;
+      }
+      .turn p {
+        margin-top: 4px;
+        font-size: 15px;
+        line-height: 22px;
+      }
+      .turn .q {
+        margin-top: 8px;
+        display: inline-flex;
+        gap: 6px;
+        align-items: baseline;
+        font-size: 13px;
+        color: var(--t2);
+        background: var(--raised);
+        border-radius: 6px;
+        padding: 4px 8px;
+      }
+      .turn .q .mono {
+        color: var(--t3);
+      }
+      .you {
+        display: flex;
+        justify-content: flex-end;
+        padding: 8px 0;
+      }
+      .you p {
+        max-width: 78%;
+        background: var(--t1);
+        color: var(--card);
+        border-radius: 14px 14px 4px 14px;
+        padding: 10px 14px;
+        font-size: 15px;
+        line-height: 21px;
+      }
+      .typing {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--t3);
+        font-size: 13px;
+        padding: 6px 0 0 15px;
+      }
+      .typing i {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background: var(--ruth);
+      }
+      .comp {
+        flex: none;
+        padding: 12px 16px 32px;
+        border-top: 1px solid var(--hair);
+        display: flex;
+        gap: 8px;
+        background: var(--card);
+      }
+      .comp .in {
+        flex: 1;
+        height: 44px;
+        border-radius: 10px;
+        border: 1px solid var(--hair-2);
+        display: flex;
+        align-items: center;
+        padding: 0 14px;
+        color: var(--t3);
+      }
+      .comp .send {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--t1);
+        color: var(--card);
+        display: grid;
+        place-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="status">
+      <span>9:41</span
+      ><span class="r"
+        ><span class="sig"
+          ><i style="height: 4px"></i><i style="height: 6px"></i
+          ><i style="height: 8px"></i><i style="height: 11px"></i></span
+        ><span class="batt"></span
+      ></span>
+    </div>
+    <div class="bar">
+      <div class="bar-top">
+        <a class="ib" href="#" aria-label="Back"
+          ><svg class="i" viewBox="0 0 24 24">
+            <path d="M15 18l-6-6 6-6" /></svg></a
+        ><b>Kestrel Bank</b><span>Q3 results</span
+        ><span class="voices"><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="steps">
+        <div class="done">Opening</div>
+        <div class="now">Rebuttal</div>
+        <div>Closing 12:00</div>
+      </div>
+    </div>
+    <main class="feed">
+      <div class="turn">
+        <span class="rail" style="background: var(--tom)"></span>
+        <div>
+          <div class="who" style="color: var(--tom)">
+            Tom Adair<span>Short seller</span><span class="mono">−2</span>
+          </div>
+          <p>
+            “Specific in nature” is doing a lot of work. The charge tripled and
+            the release names no exposure.
+          </p>
+          <span class="q"
+            ><span class="mono">¶4</span>£380m … office segment</span
+          >
+        </div>
+      </div>
+      <div class="turn">
+        <span class="rail" style="background: var(--ines)"></span>
+        <div>
+          <div class="who" style="color: var(--ines)">
+            Ines Varga<span>Long-only PM</span><span class="mono">+2</span>
+          </div>
+          <p>
+            If the wider book performs as stated, this is one quarter. The
+            capital is there for the buyback.
+          </p>
+          <span class="q"><span class="mono">¶3</span>CET1 ratio of 18.4%</span>
+        </div>
+      </div>
+      <div class="you">
+        <p>Why does the guidance matter if the capital is fine?</p>
+      </div>
+      <div class="turn">
+        <span class="rail" style="background: var(--leo)"></span>
+        <div>
+          <div class="who" style="color: var(--leo)">
+            Leo Brandt<span>Former supervisor</span><span class="mono">0</span>
+          </div>
+          <p>
+            Capital is the cushion. Guidance is the promise. Under 35bp after a
+            £612m quarter leaves almost no room for Q4.
+          </p>
+          <span class="q"
+            ><span class="mono">¶6</span>cost of risk below 35 basis
+            points</span
+          >
+        </div>
+      </div>
+      <div class="typing"><i></i>Ruth Okafor is answering</div>
+    </main>
+    <div class="comp">
+      <div class="in">Ask the room</div>
+      <button class="send" aria-label="Send">
+        <svg class="i" viewBox="0 0 24 24">
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+      </button>
+    </div>
+  </body>
+</html>

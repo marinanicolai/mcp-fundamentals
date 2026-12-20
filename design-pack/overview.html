@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design pack</title>
+<link rel="stylesheet" href="plugins/design-studio/skills/app-design/examples/fonts.css">
+<style>
+:root{--bg:#f8f8f6;--card:#fff;--t1:#191917;--t2:#484844;--t3:#60605b;--hair:rgb(25 25 23/.14);--on:#eeeeeb}
+@media(prefers-color-scheme:dark){:root{--bg:#161615;--card:#1e1e1c;--t1:#ecece8;--t2:#b8b8b2;--t3:#999992;--hair:rgb(255 255 255/.14);--on:#2a2a27}}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--t1);font:400 17px/26px "Public Sans",system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:72px 32px 96px}h1{font-size:48px;line-height:54px;font-weight:400;letter-spacing:-.02em;max-width:16em;text-wrap:balance}
+.l{color:var(--t2);max-width:38em;margin-top:16px}article{border-top:1px solid var(--t1);margin-top:64px;padding-top:24px}
+h2{font-size:28px;line-height:36px;font-weight:500}.g{display:grid;grid-template-columns:320px 1fr;gap:48px}.w{color:var(--t2);margin-top:4px}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;font-size:16px;line-height:24px}dt{color:var(--t3);font-size:14px}dd{color:var(--t2)}
+.sw{display:flex;gap:6px;margin-top:16px}.sw i{width:32px;height:32px;border-radius:6px;border:1px solid var(--hair)}
+.p{display:flex;flex-wrap:wrap;gap:4px;margin:28px 0 12px}button{font:inherit;font-size:15px;height:36px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--t2);cursor:pointer}button[aria-pressed=true]{background:var(--on);color:var(--t1);font-weight:500}
+:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:6px}
+.s{display:block;border:1px solid var(--hair);border-radius:12px;overflow:auto;max-height:760px;background:var(--card)}.s img{display:block;width:100%}.s.m img{width:390px;margin:0 auto}
+.o{margin-top:12px;font-size:15px}a{color:inherit;text-underline-offset:3px}table{border-collapse:collapse;width:100%;margin-top:20px;font-size:16px}th,td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--hair);font-weight:400}th{color:var(--t3)}thead th{font-weight:500;color:var(--t1)}
+footer{margin-top:64px;color:var(--t3);font-size:15px;line-height:24px;max-width:46em}.x{overflow-x:auto}
+@media(max-width:860px){main{padding:40px 16px}h1{font-size:34px;line-height:40px}.g,dl{grid-template-columns:1fr;gap:20px}.s.m img{width:100%}}
+</style>
+</head>
+<body><main>
+<h1>Three ways to show that a person read it first</h1>
+<p class="l">The app shares files colleagues wrote for Claude. Each direction starts from the same 19 skills and the same plugin under review. Open the live pages to switch theme, and press J and K on the review page.</p>
+<div id="d"></div>
+<article><h2>Picking one</h2><div class="x"><table><thead><tr><th scope="col"></th><th scope="col">A, Reading Room</th><th scope="col">B, Bench</th><th scope="col">C, Tool Wall</th></tr></thead><tbody>
+<tr><th scope="row">Who it suits</th><td>Everyone, including non-engineers</td><td>Admins and engineers</td><td>First-time visitors</td></tr>
+<tr><th scope="row">What leads</th><td>Who read it</td><td>The files and the diff</td><td>The task</td></tr>
+<tr><th scope="row">Density</th><td>Medium</td><td>High</td><td>Low</td></tr>
+<tr><th scope="row">Strongest screen</th><td>Browse and detail</td><td>Review queue</td><td>Home</td></tr></tbody></table></div></article>
+<footer>Skill names are real. Descriptions, dates, people and the release-notes plugin are made up. unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. apple-design by Emil Kowalski, MIT.</footer>
+</main>
+<script>
+const E="plugins/design-studio/skills/app-design/examples/";
+const V=[["catalog-light","Browse, light"],["catalog-dark","Browse, dark"],["review-light","Review, light"],["review-dark","Review, dark"],["catalog-mobile","Browse, phone"],["review-mobile","Review, phone"]];
+const D=[
+["a-reading-room","A, Reading Room","A library catalogue, for everyone","catalog-light",["#f5f7f4","#ffffff","#eaeee9","#1a201c","#5d665f","#1e6446"],[["Character","Quiet, exact, trusting"],["World","Catalogue cards, a ledger at the desk, a green lamp"],["Signature","The ledger of who read each version"],["Fonts","Source Serif 4, Source Sans 3"]]],
+["b-bench","B, Bench","An inspection bench, for admins and daily users","review-dark",["#0e1011","#131517","#24282a","#e9ebec","#929a9e","#8cc7e0"],[["Character","Fast, watchful, plain"],["World","One lamp at night, parts laid out in order"],["Signature","The coverage strip: what the model read, file by file"],["Fonts","IBM Plex Sans, IBM Plex Mono"]]],
+["c-tool-wall","C, Tool Wall","Tools sorted by task, for newcomers","catalog-light",["#f8f8f6","#ffffff","#191917","#2b5f9e","#85560a","#386a36"],[["Character","Open, handy, orderly"],["World","A workshop wall with an outline behind every tool"],["Signature","Outlines that fill in once a file is read"],["Fonts","Public Sans, IBM Plex Mono"]]]];
+document.getElementById("d").innerHTML=D.map(([k,n,w,f,s,l])=>`<article data-k="${k}"><div class="g"><div><h2>${n}</h2><p class="w">${w}</p><div class="sw" aria-hidden="true">${s.map(c=>`<i style="background:${c}"></i>`).join("")}</div></div><dl>${l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div><div class="p" role="group" aria-label="${n} screens">${V.map(([v,t])=>`<button data-v="${v}" aria-pressed="${v===f}">${t}</button>`).join("")}</div><div class="s" tabindex="0" role="region" aria-label="${n} screen"><img src="${E}screens/${k}-${f}.jpg" alt="${n}, ${V.find(x=>x[0]===f)[1]}"></div><p class="o">Live pages: <a href="${E+k}/catalog.html">browse</a> and <a href="${E+k}/review.html">review</a></p></article>`).join("");
+document.addEventListener("click",ev=>{const b=ev.target.closest("button[data-v]");if(!b)return;const a=b.closest("article"),k=a.dataset.k,v=b.dataset.v;a.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));const s=a.querySelector(".s"),i=s.querySelector("img");i.src=`${E}screens/${k}-${v}.jpg`;i.alt=a.querySelector("h2").textContent+", "+b.textContent;s.classList.toggle("m",v.endsWith("mobile"));s.scrollTop=0});
+</script></body></html>
